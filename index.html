@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starquill</title>
+<meta name="description" content="A storybook adventure in the browser. Draw glowing runes, free the animals, and build bridges out of your own words."><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c26">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Starquill"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-s="boot">
+<canvas id="gl" tabindex="-1" aria-label="Starquill game world"></canvas>
+
+<div id="touch" aria-hidden="true"><div id="stick"><i></i></div></div>
+
+<div id="hud">
+  <div id="vitals">
+    <div id="light" role="meter" aria-label="Light"><svg viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4.600 4.600 0 0 0 9 .8c.7-3-1.300-4.600-1.800-6.500-.8 1.700-1.500 2-2 2C14 7 13.500 4 12 2z"/></svg><b><i></i></b></div>
+    <div id="ink" aria-label="Ink"></div>
+  </div>
+  <div id="tale" role="status" aria-live="polite"></div>
+  <div id="goal"><span></span></div>
+  <div id="bossbar"><b></b><i><u></u></i></div>
+  <div id="finds"><div id="letters"></div><p id="count"></p></div>
+  <button id="pauseBtn" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="arrow"><svg viewBox="0 0 40 40"><path d="M20 3c5 9 9 19 9 31-6-4-12-4-18 0C11 22 15 12 20 3z"/></svg></div>
+  <div id="tip"></div>
+  <div id="pops" aria-hidden="true"></div>
+</div>
+
+<div id="pads">
+  <button id="bJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11.500 12 5l6 6.500"/></svg></button>
+  <button id="bCast" aria-label="Shoot light"><svg viewBox="0 0 24 24"><path d="M12 2.500 14 10l7.500 2L14 14l-2 7.500L10 14l-7.500-2L10 10z"/></svg></button>
+  <button id="bRune" aria-label="Draw a rune"><svg viewBox="0 0 24 24"><path d="M4 20c1-5 4-13 15-16-1 8-6 12-12 13M4 20l5-6"/></svg></button>
+  <button id="bDash" aria-label="Dash"><svg viewBox="0 0 24 24"><path d="M3 8h11M3 12h15M3 16h9M15 5l6 7-6 7"/></svg></button>
+</div>
+
+<div id="draw"><p id="drawTip"></p><div id="strip"></div><button id="drawX" class="round" aria-label="Stop drawing"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+<main id="screens">
+  <section id="title">
+    <header><h1>Starquill</h1><p id="sub"></p></header>
+    <nav><button id="tPlay" class="go">Open the Library</button><button id="tHero">My Hero</button><button id="tTales">My Stories</button><button id="tHow">How to Play</button><button id="tSet">Settings</button><button id="tKeep" hidden>Keep My Progress</button><button id="tHome" hidden>Put It on My Home Screen</button></nav><button id="full" class="round" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </section>
+
+  <section id="books">
+    <button class="round back" data-go="title" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4.500M11 5.500 4.500 12l6.500 6.500"/></svg></button>
+    <button id="prev" class="round turn" aria-label="Previous book"><svg viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></svg></button><button id="next" class="round turn" aria-label="Next book"><svg viewBox="0 0 24 24"><path d="M9.500 5 16 12l-6.500 7"/></svg></button>
+    <div class="page" id="card"><p id="bNo"></p><h2 id="bName"></h2><p id="bTag"></p><div id="bGot"></div><div id="bPal" class="pick"></div><div class="sliders" data-sl></div><div id="bRow"><div id="bMore" hidden><button id="bTale" hidden>Read My Story</button><button id="bNew" hidden>Start Over</button></div><button id="bPlay" class="go">Read This Book</button></div></div>
+    <div id="dots"></div>
+  </section>
+
+  <section id="hero">
+    <div class="page"><h2>My Hero</h2>
+      <label class="line" for="nameIn">Name<input id="nameIn" maxlength="16" autocomplete="off" spellcheck="false"></label>
+      <div class="line" id="proRow"><span>In Stories</span><div class="seg" id="pro"></div></div>
+      <div id="swatches"></div><div class="row"><button id="heroOk" class="go">That Is Me</button><button id="heroMix">Surprise Me</button></div></div>
+  </section>
+
+  <section id="tales"><button class="round back" data-go="title" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 12H4.500M11 5.500 4.500 12l6.500 6.500"/></svg></button><div class="page wide"><div class="top"><h2>My Stories</h2><button id="sKeep">Keep My Progress</button></div><div id="shelf"></div></div></section>
+
+  <section id="home">
+    <div class="page"><h2>On My Home Screen</h2><p id="hWhy"></p><ol id="hSteps"></ol><p class="note" id="hNote"></p><div class="row"><button id="hDone" class="go">Got It</button><button id="hCode">Keep My Progress</button></div></div>
+  </section>
+
+  <section id="keep">
+    <form class="page" id="kForm" autocomplete="off"><h2>Keep My Progress</h2><p id="kWhy"></p><button type="button" class="go" id="kCopy">Copy My Code</button><p class="note" id="kNote" role="status"></p><label class="line" for="kIn">Have a Code?<input id="kIn" placeholder="Paste it here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label><div class="row"><button id="kBack">Bring It Back</button><button type="button" id="kOk">Done</button></div></form>
+  </section>
+
+  <section id="set">
+    <div class="page"><div class="top"><h2 id="setH">Settings</h2><button id="setHow">How to Play</button></div>
+      <div id="setDiff"><div class="sliders" data-sl></div></div>
+      <div class="line"><span>Graphics</span><div class="seg" id="gfx"></div></div><p id="gfxNow" class="note"></p>
+      <label class="line" for="mus">Music<input type="range" id="mus" min="0" max="1" step=".05"></label>
+      <label class="line" for="snd">Sounds<input type="range" id="snd" min="0" max="1" step=".05"></label>
+      <label class="line" for="shk">Screen Shake<input type="checkbox" id="shk"></label>
+
+      <div class="row"><button id="setOk" class="go">Done</button><button id="quit">Leave This Book</button></div></div>
+  </section>
+
+  <section id="write">
+    <form class="page" id="wForm" autocomplete="off"><p class="big"><span id="wA"></span> <span class="nb"><input id="wIn" maxlength="24" aria-label="Your word" enterkeyhint="done" autocapitalize="off" autocomplete="off" spellcheck="true"><span id="wB"></span></span></p><div id="wSug" class="sug"></div><p class="note" id="wNote">Type any word you like, or pick one. Whatever you write becomes real.</p><button class="go" id="wGo">Write It</button></form>
+  </section>
+
+  <section id="pet">
+    <form class="page" id="pForm" autocomplete="off"><h2 id="pH"></h2><label class="line" for="pIn">Name<input id="pIn" maxlength="16" autocomplete="off" enterkeyhint="done"></label><div id="pSug" class="sug"></div><button class="go">That Is the One</button></form>
+  </section>
+
+  <section id="end">
+    <div class="book"><div class="leaf l"><img id="ePic" alt="A picture from this adventure"><h2 id="eName"></h2><div id="eStars"></div><ul id="eStats"></ul></div>
+      <div class="leaf r"><textarea id="eText" aria-label="Your story" spellcheck="true"></textarea><p class="note" id="eNote">Your adventure wrote this. Change anything you like.</p><div class="row"><button id="eNext" class="go">Back to the Library</button><button id="eCopy">Copy Story</button><button id="eSave">Save as Picture</button><button id="eKeep" hidden>Keep My Progress</button><button id="eUndo" hidden>Undo Changes</button><button id="eDel" hidden>Remove</button></div></div></div>
+  </section>
+
+  <section id="help" aria-label="How to Play">
+    <div class="book" id="hBook">
+      <div class="leaf l" data-h="0"><h2>Your Quest</h2><ul class="how" id="hQuest"></ul></div>
+      <div class="leaf r" data-h="0"><h2>Controls</h2><ul class="how" id="hKeys"></ul><div class="row" id="hRow"><button id="hOk" class="go">Got It</button><button id="hTurn">Your Runes</button></div></div>
+      <div class="leaf l" data-h="1" hidden><h2>Your Runes</h2><ul class="how two" id="hRunes"></ul></div>
+      <div class="leaf r" data-h="1" hidden><h2>Good to Know</h2><ul class="how" id="hKnow"></ul></div>
+    </div>
+  </section>
+</main>
+
+<div id="load"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path class="q" d="M22 104C30 66 52 26 100 14c-4 40-26 66-62 70M22 104l34-44"/><path class="s" d="M96 78l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg><p id="loadT">Opening the library</p><b><i id="bar"></i></b><button id="begin" class="go">Begin</button><button id="why" type="button">What Went Wrong?</button></div></div>
+
+<script>
+// If a part of the game does not arrive, or this browser is too old to read it, say so and offer the way back. Kept in plain old JavaScript, so it works when nothing else does.
+(function () {
+  // Remember what went wrong, for the test page in js/phone.js. Five quick taps on the title open that page, and so does the small button below a failed start.
+  var errs = window.sqErrs = [], old = console.error; function keep(m) { if (errs.length < 12) errs.push(String(m).slice(0, 220)); }
+  window.addEventListener('error', function (e) { var t = e.target; keep(t && t.tagName ? 'did not arrive: ' + (t.src || t.href || t.tagName) : e.message + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno); }, true);
+  window.addEventListener('unhandledrejection', function (e) { keep('promise: ' + (e.reason && e.reason.message || e.reason)); });
+  console.error = function () { keep(Array.prototype.join.call(arguments, ' ')); return old.apply(console, arguments); };
+  window.sqProbe = function () { if (window.sqPhone) return window.sqPhone(); var s = document.createElement('script'); s.src = 'js/phone.js'; document.head.appendChild(s); };
+  document.getElementById('why').onclick = function (e) { e.stopPropagation(); window.sqProbe(); };
+  // The lettering comes from elsewhere. Asked for from here, it can never hold up the game, however slow the connection is.
+  var f = document.createElement('link'); f.rel = 'stylesheet'; f.onload = function () { window.sqLetters = true; if (window.sqFonts) window.sqFonts(); }; f.href = 'https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Berkshire+Swash&family=Kalam:wght@400;700&display=swap'; document.head.appendChild(f);
+  // Without its style sheet the game would open as a heap of bare buttons. Only judged once everything has arrived: a style sheet that is merely still on its way is not missing.
+  function bare() { var c = document.getElementById('gl'); if (!c || getComputedStyle(c).position === 'fixed') return; window.sqMissing = true; keep('did not arrive: style.css'); document.body.innerHTML = '<div style="font:20px/1.5 Georgia,serif;text-align:center;padding:20vh 20px;min-height:60vh;color:#fff1cf;background:#120c26"><p>The library door is stuck. A part of the game did not arrive.</p><button style="font:inherit;padding:12px 24px">Open It Again</button></div>'; document.body.querySelector('button').onclick = function () { location.reload(); }; }
+  var css = document.querySelector('link[href^="style"]'); if (css) css.addEventListener('error', bare); window.addEventListener('load', bare);
+  function say() { var l = document.getElementById('load'), b = document.getElementById('begin'); if (window.sqReady || !l || /again/.test(l.className)) return; l.className = 'again'; document.getElementById('loadT').textContent = 'The library door is stuck. If this keeps happening, try a newer browser.'; b.textContent = 'Open It Again'; l.onclick = function () { location.reload(); }; }
+  // Only the game's own files count. An error from a browser add-on must never stop her from playing.
+  window.sqOurs = function (u) { var b = String(document.baseURI || location.href).split(/[?#]/)[0]; b = b.slice(0, b.lastIndexOf('/') + 1); return String(u || '').indexOf(b) === 0 && /(js|lib)\/[\w.-]+\.js/.test(u); };
+  window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName ? t.tagName === 'SCRIPT' && window.sqOurs(t.src) : window.sqOurs(e.filename)) { if (!window.sqReady) window.sqMissing = true; say(); } }, true);
+  setTimeout(say, 60000);
+})();
+</script>
+<script src="lib/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/models.js"></script>
+<script src="js/props.js"></script>
+<script src="js/world.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/magic.js"></script>
+<script src="js/foes.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/story.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
