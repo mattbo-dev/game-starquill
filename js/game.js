@@ -259,7 +259,7 @@
   /* ---------- Controls ---------- */
   const letGo = () => { ptr.stick = ptr.look = null; ptr.cast = false; g.hold = false; $('stick').classList.remove('on'); document.querySelectorAll('#pads .hot').forEach(b => b.classList.remove('hot')); };
   // The page at claude.ai has a round button of its own in the bottom right corner once it is wide enough. Nothing of ours may lie under it, least of all the button for jumping.
-  const corner = () => document.body.classList.toggle('ask', SQ.framed() && innerWidth > 750); // seen there at 820 and 852 wide, and not at 734
+  const corner = () => { const c = document.body.classList; c.toggle('ask', SQ.framed() && innerWidth > 750); /* seen there at 820 and 852 wide, and not at 734 */ if (!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) /* a keyboard may take half of the height */) c.toggle('pad', SQ.isTouch() && innerWidth >= 700 && innerHeight >= 560); /* an iPad is held farther away than a phone, so there everything to read is bigger */ };
   g.pause = () => { if (g.state === 'draw') endDraw(true); if (g.state !== 'play') return; letGo(); unlock(); g.state = 'set'; UI.settings(true); A.sfx('open'); };
   g.closeSet = () => { if (UI._in) { g.grab(); g.state = 'play'; UI.state('play'); g.inv = Math.max(g.inv, .6); } else g.menu(UI.back === 'set' ? 'title' : UI.back || 'title'); };
   const nd = (x, y) => [x / innerWidth * 2 - 1, 1 - y / innerHeight * 2];
