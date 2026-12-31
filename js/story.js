@@ -1,0 +1,62 @@
+/* Starquill stories: the lines that appear while she plays, the sentences she finishes, and the page she takes home. */
+'use strict';
+(() => {
+  const ST = SQ.STORY = {
+    forest: {
+      boss: 'the Hollow Stag', pet: 'fox cub', names: ['Ember', 'Biscuit', 'Maple'],
+      open: ['Once upon a time, the lights went out in Firefly Forest.', 'Only {n} still had words that worked.'],
+      lit: ['One bright circle, and the first lantern woke.', 'The trees remembered how to be green.', 'High above the forest, the last lantern caught fire.'],
+      s1: ['The bridge was made of', '.', ['starlight', 'strawberry vines', 'thunder']], s2: ['Then down from the sky tumbled', '.', ['giant cookies', 'sleepy clouds', 'kittens']], s3: ['The Hollow Stag was only afraid of', '.', ['tickles', 'birthday songs', 'glitter']],
+      meet: 'A fox cub was shivering inside a bubble of ink.', foe: 'Out of the fog stepped the Hollow Stag.', free: 'The ink cracked, and the great stag bowed its head.',
+      page: ['Once upon a time, the lights went out in Firefly Forest. A pale fog called the Blank had crept between the trees and rubbed away every color, every song and every name.', 'But {n} had the Starquill. {She} drew one bright circle in the air, and the first lantern woke. When the path ran out, {she} wrote a new one, and the bridge was made of {w1}.', 'On the far side, a fox cub was shivering inside a bubble of ink. {n} drew a heart, the bubble popped, and from then on {pet} was never more than three steps behind. Together they climbed higher and higher, until down from the sky tumbled {w2}.', 'At the edge of the story waited the Hollow Stag, with antlers like winter. It was only afraid of {w3}, so that is exactly what {n} wrote. The ink cracked. Green came flooding back, and the great stag bowed its head.', '{freed} Even now, if you stand very still in Firefly Forest, you can see the lanterns {n} lit.']
+    },
+    library: {
+      boss: 'the Inkwell Octopus', pet: 'otter pup', names: ['Pebble', 'Splash', 'Captain'],
+      open: ['Far below the waves lay a library where every book had gone blank.', '{n} took a deep breath and dived.'],
+      lit: ['Light rippled down through the water, and the shelves began to whisper.', 'Ink ran back onto a thousand white pages.', 'The highest lamp in the deep began to shine.'],
+      s1: ['{n} crossed the deep on a path of', '.', ['pearls', 'old maps', 'jellyfish']], s2: ['Up from the shelves floated', '.', ['singing books', 'bubbles of laughter', 'a hundred teapots']], s3: ['The Inkwell Octopus could not resist', '.', ['a good joke', 'chocolate cake', 'a bedtime story']],
+      meet: 'An otter pup was stuck fast in a bubble of ink.', foe: 'Eight arms unrolled from the dark. The Inkwell Octopus was awake.', free: 'The octopus blinked twice and began to laugh.',
+      page: ['Far below the waves lay a library with ten thousand books, and every one of them had gone blank. The fish had nothing to read. The jellyfish had forgotten how their favorite stories ended.', '{n} took a deep breath and dived. With one glowing circle {she} woke the first lamp, and then {she} crossed the deep on a path of {w1}.', 'Behind a tower of soggy shelves, an otter pup was stuck fast in a bubble of ink. {n} set the pup free and named the little one {pet}, who turned out to be excellent at finding lost things. Up from the shelves floated {w2}, and the two of them climbed.', 'Then eight long arms unrolled from the dark. It was the Inkwell Octopus, who had swallowed all the words and got a terrible stomach ache. Nobody knew that the octopus could not resist {w3}. Nobody except {n}.', '{freed} The books are full again now. One of them, on the lowest shelf, is about {n}.']
+    },
+    castle: {
+      boss: 'the Candle Knight', pet: 'owlet', names: ['Juniper', 'Button', 'Professor'],
+      open: ['There was once a castle with a thousand candles, and not one of them was lit.', '{n} pushed open the gate and went in anyway.'],
+      lit: ['One flame, then ten, then a hundred.', 'Warm light spilled down the stairs like honey.', 'From the tallest tower, the last candle winked.'],
+      s1: ['The drawbridge was built out of', '.', ['candlelight', 'playing cards', 'gingerbread']], s2: ['The missing stairs were carved from', '.', ['moonbeams', 'black cats', 'marshmallow']], s3: ['The Candle Knight had forgotten all about', '.', ['laughter', 'dancing', 'his birthday']],
+      meet: 'An owlet was tapping on the inside of an ink bubble.', foe: 'Armor scraped on stone. The Candle Knight had found them.', free: 'The knight knelt, and every candle in the castle lit at once.',
+      page: ['There was once a castle with a thousand candles, and not one of them was lit. The portraits sulked. The staircases wandered about in the dark, bumping into each other.', '{n} pushed open the gate and went in anyway. {She} lit the first lantern with a single circle. The drawbridge was long gone, so {she} wrote another, and it was built out of {w1}.', 'In a high courtyard, an owlet was tapping on the inside of an ink bubble. {n} drew a heart to let the bird out, and {pet} landed on {her} shoulder as if it had always been there. The missing stairs were carved from {w2}, which made them rather interesting to climb.', 'At the top stood the Candle Knight, guarding the castle from a danger he could no longer remember. He had forgotten all about {w3}. When {n} wrote it in the air, the knight took off his helmet and wept, and then he smiled.', '{freed} They say the candles have never gone out since, not even once, not even in the rain.']
+    },
+    peaks: {
+      boss: 'the Snow Bear', pet: 'snow leopard cub', names: ['Flurry', 'Comet', 'Mitten'],
+      open: ['At the top of the world, the northern lights fell silent.', '{n} pulled {her} scarf tight and started to climb.'],
+      lit: ['A ribbon of green slid across the sky.', 'The snow began to sparkle again.', 'Now the whole sky was dancing.'],
+      s1: ['Across the canyon stretched a bridge of', '.', ['frozen music', 'snowflakes', 'warm mittens']], s2: ['The northern lights dropped', '.', ['rainbows', 'silver bells', 'cozy blankets']], s3: ['The Snow Bear\u2019s heart was melted by', '.', ['hot cocoa', 'a lullaby', 'kindness']],
+      meet: 'Two small ears poked up inside a bubble of frozen ink.', foe: 'The mountain moved. It was not a mountain. It was the Snow Bear.', free: 'The Snow Bear yawned, and the sky lit up from end to end.',
+      page: ['At the top of the world, the northern lights fell silent. Without them the penguins lost their way, the pines forgot to whisper, and the snow turned as flat and white as an empty page.', '{n} pulled {her} scarf tight and started to climb. {She} lit the first lantern, and a ribbon of green slid across the sky. Across the canyon stretched a bridge of {w1}.', 'Halfway up, two small ears poked out of a bubble of frozen ink. It was a snow leopard cub, very cold and very cross. {n} drew a heart, and {pet} forgave everybody at once. Then the northern lights dropped {w2}, and the way to the summit was open.', 'That was when the mountain moved. It was not a mountain. It was the Snow Bear, and its heart had been frozen for a hundred winters. In the end it was melted by {w3}.', '{freed} The lights dance every night now. If you look closely, one of them is shaped like a feather.']
+    },
+    city: {
+      boss: 'the Clock Owl', pet: 'red panda', names: ['Cog', 'Pepper', 'Widget'],
+      open: ['In Clockwork City, every clock stopped at the very same second.', '{n} was the only one who noticed.'],
+      lit: ['Tick, said a clock, as if it were surprised.', 'Gears yawned, stretched and began to turn.', 'Far above the rooftops, the great bell cleared its throat.'],
+      s1: ['The inventors built a bridge from', '.', ['teaspoons', 'lightning', 'bubblegum']], s2: ['The great machine began to cough up', '.', ['golden gears', 'rubber ducks', 'popcorn']], s3: ['The Clock Owl had never once tried', '.', ['being late', 'ice cream', 'a silly dance']],
+      meet: 'A red panda was trapped in an ink bubble, still holding a spanner.', foe: 'Brass wings unfolded across the sun. The Clock Owl did not look pleased.', free: 'The Clock Owl struck thirteen, just for fun.',
+      page: ['In Clockwork City, every clock stopped at the very same second. The trams froze between stops. The baker stood with a tray of buns that never got any warmer. Nobody noticed, because nobody could.', 'Nobody except {n}. {She} lit the first lantern and a clock said "tick", as if it were surprised. The inventors woke up just long enough to build a bridge from {w1}.', 'On a high rooftop {she} found a red panda trapped in an ink bubble, still holding a spanner. This was {pet}, the best mechanic in the city. With one good whack from {pet}, the great machine began to cough up {w2}, and up they went.', 'The Clock Owl was waiting. It had decided that time was too messy and ought to be switched off. But the Clock Owl had never once tried {w3}. {n} fixed that.', '{freed} The clocks are all running again, and every one of them is set five minutes slow, to leave room for stories.']
+    },
+    volcano: {
+      boss: 'the Ink Dragon', pet: 'baby dragon', names: ['Cinder', 'Pickle', 'Scorch'],
+      open: ['The last dragon in the world was made entirely of ink.', '{n} went to find out why.'],
+      lit: ['A warm glow ran through the black rock like a heartbeat.', 'Sparks flew up and forgot to come down.', 'The last lantern burned as bright as a sunrise.'],
+      s1: ['Over the lava, {n} wrote a road of', '.', ['ice', 'dragon scales', 'courage']], s2: ['Out of the smoke rose', '.', ['phoenix feathers', 'stone giants', 'roses']], s3: ['The Ink Dragon had been waiting all this time for', '.', ['a friend', 'a song', 'an apology']],
+      meet: 'Something small was sneezing sparks inside a bubble of ink.', foe: 'The smoke opened one yellow eye, and then the other.', free: 'Color ran down the dragon from nose to tail.',
+      page: ['The last dragon in the world was made entirely of ink. It slept inside a volcano, and every time it breathed out, another story turned white.', '{n} went to find out why. {She} lit the first lantern, and a warm glow ran through the black rock like a heartbeat. Over the lava, {she} wrote a road of {w1}.', 'High on the cliffs, something small was sneezing sparks inside a bubble of ink. It was a baby dragon. {n} drew a heart, and {pet} hiccuped a perfect smoke ring to say thank you. Out of the smoke rose {w2}, and they crossed to the very top.', 'The Ink Dragon opened one yellow eye, and then the other. It was enormous and it was furious, but mostly it was lonely. It had been waiting all this time for {w3}. So {n} wrote the words in letters of fire.', '{freed} There are two dragons in the world now. {pet} is teaching the big one how to play.']
+    }
+  };
+  const PRO = { she: ['she', 'her', 'her'], he: ['he', 'his', 'him'], they: ['they', 'their', 'them'] };
+  SQ.PRO = PRO;
+  SQ.fill = (t, c = {}) => { const d = SQ.save.data, p = PRO[d.pro || 'she'], n = d.name || 'Sophie'; return t.replace(/\{(\w+)\}/g, (m, k) => k === 'n' ? n : k === 'she' ? p[0] : k === 'She' ? SQ.cap(p[0]) : k === 'her' ? p[1] : k === 'Her' ? SQ.cap(p[1]) : k === 'him' ? p[2] : c[k] ?? m); };
+  // Put the whole adventure together, using what really happened.
+  SQ.writeStory = (id, run) => {
+    const s = ST[id], n = run.freed, ones = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty'], N = SQ.cap(n < 20 ? ones[n] : n < 60 ? tens[Math.floor(n / 10)] + (n % 10 ? '-' + ones[n % 10] : '') : String(n)), freed = n > 14 ? `${N} small animals came tumbling out of the ink that night, and every one of them wanted to say thank you.` : n > 1 ? `${N} small animals hopped out of the ink and ran home.` : 'One small animal hopped out of the ink and ran home.'; const extra = run.falls === 0 ? ' {n} had not stumbled once.' : run.falls > 5 ? ' {n} had fallen quite a few times along the way, and got up again every single time.' : '';
+    return s.page.map((p, i) => SQ.fill(p.replace('{freed}', freed + (i === 4 ? extra : '')), { w1: run.w1 || 'nothing at all', w2: run.w2 || 'nothing at all', w3: run.w3 || 'a kind word', pet: run.pet || 'the little one' })).join('\n\n');
+  };
+})();
